@@ -9,12 +9,14 @@ Generador de mutantes para la configuración de seguridad de una aplicación Fla
 | Director | Carlos Andrés Delgado Saavedra |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
 | Año | 2025 |
-| Repositorios del trabajo | [cors_cfg_security](https://github.com/cardel-trabajos-de-grado/C23-cors_cfg_security) (generador de mutantes), [DemoTG](https://github.com/cardel-trabajos-de-grado/C23-DemoTG) y [Prueba2](https://github.com/cardel-trabajos-de-grado/C23-Prueba2) (aplicaciones Flask con configuración de seguridad), [EJ_FlaskAPP](https://github.com/cardel-trabajos-de-grado/C23-EJ_FlaskAPP) (ejemplo de Flask), [MutPy_ej](https://github.com/cardel-trabajos-de-grado/C23-MutPy_ej) y [MutPy_SimpleTests](https://github.com/cardel-trabajos-de-grado/C23-MutPy_SimpleTests) (ejemplos con MutPy), [Pdf_TG](https://github.com/cardel-trabajos-de-grado/C23-Pdf_TG) (comparación de metodologías) |
+| Repositorios del trabajo | [cors_cfg_security](https://github.com/cardel-trabajos-de-grado/C23-cors_cfg_security) (generador de mutantes), [Prueba2](https://github.com/cardel-trabajos-de-grado/C23-Prueba2) (caso de estudio que cita el documento), [DemoTG](https://github.com/cardel-trabajos-de-grado/C23-DemoTG) (aplicación Flask con base de datos), [EJ_FlaskAPP](https://github.com/cardel-trabajos-de-grado/C23-EJ_FlaskAPP) (ejemplo de Flask), [MutPy_ej](https://github.com/cardel-trabajos-de-grado/C23-MutPy_ej) y [MutPy_SimpleTests](https://github.com/cardel-trabajos-de-grado/C23-MutPy_SimpleTests) (ejemplos con MutPy), [Pdf_TG](https://github.com/cardel-trabajos-de-grado/C23-Pdf_TG) (comparación de metodologías) |
 | Repositorio original | [HaroldMontanoHurtado/cors_cfg_security](https://github.com/HaroldMontanoHurtado/cors_cfg_security) |
 
 ## De qué trata
 
-La prueba de mutación introduce cambios pequeños en un programa y revisa si sus pruebas los detectan. El trabajo lleva esa idea a la configuración de seguridad de aplicaciones Flask. Aquí cada mutante es una configuración que se volvió insegura; una prueba que siga pasando con ella no está vigilando ese valor.
+Una aplicación Flask con la configuración de seguridad mal puesta queda expuesta a accesos no autorizados, y las pruebas corrientes no siempre lo notan. El objetivo del trabajo fue implementar pruebas de mutación para evaluar la calidad y la seguridad de un software web hecho con Flask. Los autores siguieron la metodología XP: escogieron malas prácticas de configuración, describieron y programaron operadores de mutación, y los validaron con un caso de estudio.
+
+La prueba de mutación introduce cambios pequeños en un programa y revisa si sus pruebas los detectan. Aquí cada mutante es una configuración que se volvió insegura; una prueba que siga pasando con ella no está vigilando ese valor.
 
 ## Cómo funciona
 
@@ -32,13 +34,15 @@ La prueba de mutación introduce cambios pequeños en un programa y revisa si su
 | `VARY_HEADER` | `True` | `False` |
 | `API_KEY` (`AppConfig`) | una clave de ejemplo | cadena vacía |
 
+Los ocho atributos de CORS corresponden a los ocho operadores de la tabla 5.1 del documento. El de la clave de API solo está en el código.
+
 El programa genera primero los nueve mutantes individuales. Luego combina los cambios de CORS en grupos de dos a ocho, lo que suma 247 archivos más. En total son 256, según el conteo de los ciclos del código.
 
 Las mismas dos clases aparecen en DemoTG y en Prueba2. Los valores originales de CORS coinciden con los de Prueba2, que trae una prueba por atributo.
 
 ## Tecnologías
 
-Python, con los módulos estándar `ast` e `itertools` y la biblioteca `astor`, que convierte el árbol sintáctico de nuevo en código.
+Python, con los módulos estándar `ast` e `itertools` y la biblioteca `astor`, que convierte el árbol sintáctico de nuevo en código. Los autores compararon `ast` con MutPy, Cosmic Ray e Hypothesis. Descartaron MutPy porque era incompatible con muchas dependencias de Python y Flask.
 
 ## Estructura del repositorio
 
@@ -58,9 +62,17 @@ python main.py
 
 El programa crea la carpeta `mutants/` si no existe.
 
+## Resultados
+
+El capítulo 6 del documento del trabajo reporta como aprobados todos los casos de validación: nueve de aceptación, repartidos en cuatro historias de usuario, y ocho pruebas unitarias, una por cada atributo de CORS. Los de aceptación comprueban, entre otras cosas, que un origen no autorizado reciba `Unauthorized` y que un método no permitido devuelva el código 405.
+
+Los autores concluyen que los operadores detectan errores en la configuración de seguridad. El documento define la tasa de mutación como mutantes muertos sobre el total, pero no informa cuántos mutantes se evaluaron ni la tasa obtenida.
+
 ## Limitaciones
 
-El programa genera los mutantes, pero no corre pruebas contra ellos ni calcula un puntaje de mutación. El repositorio no trae los mutantes ya generados y tampoco declara `astor` en un archivo de dependencias.
+- El documento describe módulos que ejecutan las pruebas contra cada mutante y generan informes. Este programa solo genera los mutantes.
+- El repositorio no trae los mutantes ya generados ni declara `astor` en un archivo de dependencias.
+- Los autores proponen como trabajo futuro una interfaz gráfica, reportes detallados y el soporte de otros marcos, como Django.
 
 ## Licencia
 
