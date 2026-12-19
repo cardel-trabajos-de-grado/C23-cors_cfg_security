@@ -11,6 +11,7 @@ Generador de mutantes para la configuración de seguridad de una aplicación Fla
 | Año | 2025 |
 | Repositorios del trabajo | [cors_cfg_security](https://github.com/cardel-trabajos-de-grado/C23-cors_cfg_security) (generador de mutantes), [Prueba2](https://github.com/cardel-trabajos-de-grado/C23-Prueba2) (caso de estudio que cita el documento), [DemoTG](https://github.com/cardel-trabajos-de-grado/C23-DemoTG) (aplicación Flask con base de datos), [EJ_FlaskAPP](https://github.com/cardel-trabajos-de-grado/C23-EJ_FlaskAPP) (ejemplo de Flask), [MutPy_ej](https://github.com/cardel-trabajos-de-grado/C23-MutPy_ej) y [MutPy_SimpleTests](https://github.com/cardel-trabajos-de-grado/C23-MutPy_SimpleTests) (ejemplos con MutPy), [Pdf_TG](https://github.com/cardel-trabajos-de-grado/C23-Pdf_TG) (comparación de metodologías) |
 | Repositorio original | [HaroldMontanoHurtado/cors_cfg_security](https://github.com/HaroldMontanoHurtado/cors_cfg_security) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C23-configuracion-web/ |
 
 ## De qué trata
 
